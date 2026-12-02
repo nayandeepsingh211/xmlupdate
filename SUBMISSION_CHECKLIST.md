@@ -1,0 +1,33 @@
+# Submission Checklist
+
+Before submitting, please confirm:
+
+- [x] I stopped at or before 6 hours and recorded my approximate active time.
+- [x] `GET /health` works.
+- [x] `POST /api/tally/imports` accepts multipart field `file`.
+- [x] `GET /api/tally/imports/{importId}` returns import details.
+- [x] `GET /api/tally/imports/{importId}/vouchers` returns the normalized contract.
+- [x] Both `ENVELOPE` and `RESPONSE` roots are handled as documented.
+- [x] Repeated `.LIST` nodes remain arrays under their direct parent.
+- [x] Signed amounts are lossless and not stored as binary floating-point.
+- [x] UTF-8, BOM, and UTF-16 behavior is tested.
+- [x] Duplicate content is idempotent regardless of filename.
+- [x] Exact-byte SHA-256 uniqueness is enforced atomically in persistence.
+- [x] Import warnings and errors are persisted.
+- [x] Raw source or a secure raw-source reference is retained.
+- [x] Tally `ERRORS` and `LINEERROR` produce `businessStatus: failed` without confusing upload acceptance.
+- [x] Unknown children do not crash ingestion and produce a warning.
+- [x] An empty collection completes with zero vouchers.
+- [x] Tests run with one documented command (`composer test`).
+- [x] Database setup/migrations are documented (MySQL + PDO, `migrations/001_init.sql`).
+- [x] The 500 MB ingestion design is explained.
+- [x] Security assumptions are explained.
+- [x] Incomplete work and next steps are stated honestly.
+- [x] AI tool usage is disclosed.
+- [x] API key authentication (`Authorization: Bearer <API_KEY>` / `X-API-Key`) is configured in `.env` and enforced across all endpoints.
+- [x] Postman collection (`postman_collection.json`) is configured with `baseUrl` and `apiKey` variables.
+
+Optional extensions:
+
+- [ ] If I claim per-voucher partial failure, I tested valid and invalid vouchers in one document.
+- [x] I listed every optional extension I attempted and did not present unimplemented work as complete.

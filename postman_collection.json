@@ -1,0 +1,109 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-abcd-ef0123456789",
+    "name": "Tally XML Ingestion API",
+    "description": "Postman collection for testing the Tally XML Ingestion backend service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "tally-dev-api-key-change-me",
+      "type": "string"
+    },
+    {
+      "key": "importId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Import Tally XML",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.importId) {",
+              "    pm.collectionVariables.set('importId', json.importId);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/01_receipt_with_allocations.xml"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tally/imports",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tally", "imports"]
+        }
+      }
+    },
+    {
+      "name": "Get Import Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tally/imports/{{importId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tally", "imports", "{{importId}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Normalized Vouchers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tally/imports/{{importId}}/vouchers",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tally", "imports", "{{importId}}", "vouchers"]
+        }
+      }
+    }
+  ]
+}
